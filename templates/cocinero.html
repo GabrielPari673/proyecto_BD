@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocinero - Fast Food System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <h1>🍔 Fast Food System - Cocinero</h1>
+            <div class="user-info">
+                <span>Bienvenido, {{ user.nombre }} {{ user.paterno }}</span>
+                <form action="/logout" method="post" style="display: inline;">
+                    <button type="submit" class="btn-logout">Cerrar Sesión</button>
+                </form>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>Panel de Cocinero</h3>
+                <div class="user-details">
+                    <p><strong>Rol:</strong> {{ user.rol|title }}</p>
+                    <p><strong>Turno:</strong> {{ user.turno or 'N/A' }}</p>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="/dashboard" class="nav-link">🏠 Inicio</a>
+                    <a href="/cocinero" class="nav-link active">👀 Órdenes Pendientes</a>
+                    <a href="#" class="nav-link">✅ Marcar Orden Lista</a>
+                    <a href="#" class="nav-link">📊 Control Inventario</a>
+                </nav>
+            </div>
+
+            <div class="content">
+                <h2>👀 Órdenes Pendientes</h2>
+                
+                <div class="orders-list">
+                    <div class="order-card">
+                        <h3>Orden #001</h3>
+                        <p><strong>Cliente:</strong> Juan Pérez</p>
+                        <p><strong>Pedido:</strong> 2x Hamburguesa Clásica, 1x Refresco</p>
+                        <p><strong>Tiempo:</strong> 15 min</p>
+                        <button class="btn-success">Marcar como Listo</button>
+                    </div>
+                    
+                    <div class="order-card">
+                        <h3>Orden #002</h3>
+                        <p><strong>Cliente:</strong> María López</p>
+                        <p><strong>Pedido:</strong> 1x Pizza Familiar, 2x Ensalada César</p>
+                        <p><strong>Tiempo:</strong> 25 min</p>
+                        <button class="btn-success">Marcar como Listo</button>
+                    </div>
+                    
+                    <div class="order-card">
+                        <h3>Orden #003</h3>
+                        <p><strong>Cliente:</strong> Carlos Rodríguez</p>
+                        <p><strong>Pedido:</strong> 1x Hamburguesa Clásica, 1x Postre</p>
+                        <p><strong>Tiempo:</strong> 10 min</p>
+                        <button class="btn-success">Marcar como Listo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

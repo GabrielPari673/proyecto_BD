@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Fast Food System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <h1>🍔 Fast Food System</h1>
+            <div class="user-info">
+                <span>Bienvenido, {{ user.nombre }} {{ user.paterno }}</span>
+                <form action="/logout" method="post" style="display: inline;">
+                    <button type="submit" class="btn-logout">Cerrar Sesión</button>
+                </form>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>Panel de Control</h3>
+                <div class="user-details">
+                    <p><strong>Rol:</strong> {{ user.rol|title }}</p>
+                    <p><strong>Turno:</strong> {{ user.turno or 'N/A' }}</p>
+                    <p><strong>CI:</strong> {{ user.ci }}</p>
+                </div>
+                
+                <nav class="nav-menu">
+                    {% if user.rol == 'administrador' %}
+                    <a href="/admin" class="nav-link">👥 Administración</a>
+                    <a href="#" class="nav-link">📈 Reportes</a>
+                    <a href="#" class="nav-link">📦 Inventario</a>
+                    <a href="#" class="nav-link">⚙️ Configuración</a>
+                    {% elif user.rol == 'cajero' %}
+                    <a href="/cajero" class="nav-link">📝 Registrar Pedido</a>
+                    <a href="#" class="nav-link">💰 Realizar Cobro</a>
+                    <a href="#" class="nav-link">📋 Consultar Pedidos</a>
+                    <a href="#" class="nav-link">🕒 Cerrar Turno</a>
+                    {% elif user.rol == 'cocinero' %}
+                    <a href="/cocinero" class="nav-link">👀 Órdenes Pendientes</a>
+                    <a href="#" class="nav-link">✅ Marcar Orden Lista</a>
+                    <a href="#" class="nav-link">📊 Control Inventario</a>
+                    {% elif user.rol == 'cliente' %}
+                    <a href="/cliente" class="nav-link">🍔 Ver Menú</a>
+                    <a href="#" class="nav-link">🛒 Realizar Pedido</a>
+                    <a href="#" class="nav-link">📊 Historial</a>
+                    {% endif %}
+                </nav>
+            </div>
+
+            <div class="content">
+                <h2>Bienvenido al Sistema</h2>
+                <div class="welcome-message">
+                    <p>Has ingresado como <strong>{{ user.rol|title }}</strong></p>
+                    <p>Selecciona una opción del menú lateral para comenzar.</p>
+                </div>
+                
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <h3>📊 Resumen del Sistema</h3>
+                        <p>Utiliza el menú de navegación para acceder a las funciones específicas de tu rol.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

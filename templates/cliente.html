@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cliente - Fast Food System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <h1>🍔 Fast Food System - Cliente</h1>
+            <div class="user-info">
+                <span>Bienvenido, {{ user.nombre }} {{ user.paterno }}</span>
+                <form action="/logout" method="post" style="display: inline;">
+                    <button type="submit" class="btn-logout">Cerrar Sesión</button>
+                </form>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>Panel de Cliente</h3>
+                <div class="user-details">
+                    <p><strong>Rol:</strong> {{ user.rol|title }}</p>
+                    <p><strong>CI:</strong> {{ user.ci }}</p>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="/dashboard" class="nav-link">🏠 Inicio</a>
+                    <a href="/cliente" class="nav-link active">🍔 Ver Menú</a>
+                    <a href="#" class="nav-link">🛒 Realizar Pedido</a>
+                    <a href="#" class="nav-link">📊 Historial</a>
+                </nav>
+            </div>
+
+            <div class="content">
+                <h2>🍔 Menú del Restaurante</h2>
+                
+                <div class="menu-items">
+                    <div class="menu-card">
+                        <h3>🍔 Hamburguesa Clásica</h3>
+                        <p>Deliciosa hamburguesa con carne 100% de res, lechuga, tomate y queso</p>
+                        <p class="price">$5.00</p>
+                        <button class="btn-primary">Agregar al Pedido</button>
+                    </div>
+                    
+                    <div class="menu-card">
+                        <h3>🍕 Pizza Familiar</h3>
+                        <p>Pizza grande con pepperoni, champiñones y extra queso</p>
+                        <p class="price">$12.00</p>
+                        <button class="btn-primary">Agregar al Pedido</button>
+                    </div>
+                    
+                    <div class="menu-card">
+                        <h3>🥗 Ensalada César</h3>
+                        <p>Ensalada fresca con pollo, crutones y aderezo césar</p>
+                        <p class="price">$7.50</p>
+                        <button class="btn-primary">Agregar al Pedido</button>
+                    </div>
+                    
+                    <div class="menu-card">
+                        <h3>🥤 Refresco</h3>
+                        <p>Refresco de 500ml (Coca-Cola, Sprite, Fanta)</p>
+                        <p class="price">$2.00</p>
+                        <button class="btn-primary">Agregar al Pedido</button>
+                    </div>
+                    
+                    <div class="menu-card">
+                        <h3>🍦 Postre</h3>
+                        <p>Selección de postres del día (helado, pastel, flan)</p>
+                        <p class="price">$4.00</p>
+                        <button class="btn-primary">Agregar al Pedido</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

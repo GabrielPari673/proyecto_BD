@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración - Fast Food System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <h1>🍔 Fast Food System - Administración</h1>
+            <div class="user-info">
+                <span>Bienvenido, {{ user.nombre }} {{ user.paterno }}</span>
+                <form action="/logout" method="post" style="display: inline;">
+                    <button type="submit" class="btn-logout">Cerrar Sesión</button>
+                </form>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>Panel de Administración</h3>
+                <div class="user-details">
+                    <p><strong>Rol:</strong> {{ user.rol|title }}</p>
+                    <p><strong>Turno:</strong> {{ user.turno or 'N/A' }}</p>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="/dashboard" class="nav-link">🏠 Inicio</a>
+                    <a href="/admin" class="nav-link active">👥 Gestión de Usuarios</a>
+                    <a href="#" class="nav-link">📈 Reportes de Ventas</a>
+                    <a href="#" class="nav-link">📦 Gestión de Inventario</a>
+                    <a href="#" class="nav-link">⚙️ Configuración</a>
+                </nav>
+            </div>
+
+            <div class="content">
+                <h2>👥 Gestión de Usuarios</h2>
+                
+                <div class="admin-features">
+                    <div class="feature-card">
+                        <h3>➕ Agregar Usuario</h3>
+                        <p>Crear nuevos usuarios del sistema</p>
+                        <button class="btn-primary">Acceder</button>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>✏️ Editar Usuarios</h3>
+                        <p>Modificar información de usuarios existentes</p>
+                        <button class="btn-primary">Acceder</button>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>👀 Ver Todos los Usuarios</h3>
+                        <p>Lista completa de usuarios del sistema</p>
+                        <button class="btn-primary">Acceder</button>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <h3>📊 Estadísticas</h3>
+                        <p>Reportes y métricas del sistema</p>
+                        <button class="btn-primary">Acceder</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

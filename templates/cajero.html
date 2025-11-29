@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cajero - Fast Food System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="header">
+            <h1>🍔 Fast Food System - Cajero</h1>
+            <div class="user-info">
+                <span>Bienvenido, {{ user.nombre }} {{ user.paterno }}</span>
+                <form action="/logout" method="post" style="display: inline;">
+                    <button type="submit" class="btn-logout">Cerrar Sesión</button>
+                </form>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>Panel de Cajero</h3>
+                <div class="user-details">
+                    <p><strong>Rol:</strong> {{ user.rol|title }}</p>
+                    <p><strong>Turno:</strong> {{ user.turno or 'N/A' }}</p>
+                </div>
+                
+                <nav class="nav-menu">
+                    <a href="/dashboard" class="nav-link">🏠 Inicio</a>
+                    <a href="/cajero" class="nav-link active">📝 Registrar Pedido</a>
+                    <a href="#" class="nav-link">💰 Realizar Cobro</a>
+                    <a href="#" class="nav-link">📋 Consultar Pedidos</a>
+                    <a href="#" class="nav-link">🕒 Cerrar Turno</a>
+                </nav>
+            </div>
+
+            <div class="content">
+                <h2>📝 Registrar Nuevo Pedido</h2>
+                
+                <div class="order-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="cliente">Cliente:</label>
+                            <input type="text" id="cliente" name="cliente" placeholder="Nombre del cliente">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="productos">Productos:</label>
+                            <select id="productos" name="productos" multiple style="height: 100px;">
+                                <option value="hamburguesa">Hamburguesa Clásica - $5.00</option>
+                                <option value="pizza">Pizza Familiar - $12.00</option>
+                                <option value="ensalada">Ensalada César - $7.50</option>
+                                <option value="refresco">Refresco - $2.00</option>
+                                <option value="postre">Postre - $4.00</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="total">Total:</label>
+                            <input type="text" id="total" name="total" value="$0.00" readonly>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Registrar Pedido</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
